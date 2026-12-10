@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="OG Points — attendance check-ins, an append-only points ledger, and Apple Wallet / Google Wallet passes.">
+    <meta name="color-scheme" content="light">
+    <title>OG Points — attendance, points, wallet cards</title>
+    <link rel="icon" href="./icon.png">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="OG Points home"><img src="./icon.png" alt="" width="42" height="42"><span>OG Points</span></a>
+      <nav aria-label="Page navigation"><a href="#features">Features</a><a href="#wallet">Wallet</a><a href="#get-started">Get started</a><a href="https://github.com/Kerolos4work/og-points">Source</a></nav>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Attendance, points, wallet-ready.</h1>
+          <p class="lede">Check people in, keep an append-only points ledger, correct mistakes without erasing history, and issue personal Apple Wallet or Google Wallet cards that stay synchronized.</p>
+          <div class="actions"><a class="button primary" href="#get-started">Run locally</a><a class="button" href="https://github.com/Kerolos4work/og-points">View on GitHub</a></div>
+          <p class="hero-note">Node.js 22 · SQLite · responsive admin dashboard · no frontend build step</p>
+        </div>
+        <aside class="ledger-preview" aria-label="Example points ledger">
+          <div class="preview-head"><span>Weekly meeting</span><span class="pill">+5</span></div>
+          <div class="member-row"><span class="avatar">A</span><span><strong>Ada Lovelace</strong><small>M-0001 · checked in</small></span><span class="points">5</span></div>
+          <div class="ledger-line"><span>Attendance</span><span>+5</span></div>
+          <div class="ledger-line"><span>Volunteer bonus</span><span>+2</span></div>
+          <div class="ledger-line"><span>Correction</span><span>−1</span></div>
+          <div class="preview-total"><span>Current points</span><strong>6</strong></div>
+        </aside>
+      </section>
+
+      <section id="features" class="section">
+        <p class="section-kicker">Built for accurate attendance</p>
+        <h2>Simple check-ins. A complete record.</h2>
+        <div class="feature-grid">
+          <article><h3>Two useful QR codes</h3><p>A check-in QR for event staff and a tokenized personal add-to-wallet QR for members.</p></article>
+          <article><h3>Append-only points</h3><p>Attendance awards, additions, adjustments, reversals, reasons, actors, timestamps, and idempotency keys.</p></article>
+          <article><h3>Safe corrections</h3><p>Cancel check-ins or add corrections. Reversals preserve history; balances can’t go negative.</p></article>
+          <article><h3>Duplicate protection</h3><p>One check-in per member per event. Concurrent scans and retries can’t award points twice.</p></article>
+          <article><h3>Member dashboard</h3><p>Current points, check-ins, event history, point history, member number, QR codes, and wallet status.</p></article>
+          <article><h3>Events + reporting</h3><p>Per-event point values, rosters, summaries, leading members, audit logs, and CSV exports.</p></article>
+          <article><h3>Admin access</h3><p>Optional admin token, scoped sharing tokens, secure output, no secrets in shared QR links.</p></article>
+          <article><h3>Reliable sync</h3><p>Transactional outbox, automatic retries, periodic reconciliation, and provider-specific error status.</p></article>
+        </div>
+      </section>
+
+      <section id="wallet" class="section wallet-section">
+        <div><p class="section-kicker">Apple + Google Wallet</p><h2>A personal loyalty card.</h2></div>
+        <div class="wallet-grid">
+          <article><h3>Apple Wallet</h3><p>Signed <code>.pkpass</code> <strong>storeCard</strong>, member QR, current points, check-ins, back fields, PassKit update registration, and APNs push updates.</p></article>
+          <article><h3>Google Wallet</h3><p><strong>Loyalty</strong> class + object, current <code>loyaltyPoints.balance.int</code>, member QR, program links, signed Add-to-Wallet JWT, and object patching.</p></article>
+        </div>
+        <p class="callout">Scanning the personal QR opens a choice: Add to Apple Wallet or Add to Google Wallet. Committed attendance and point changes sync current totals automatically when provider credentials are configured.</p>
+      </section>
+
+      <section id="get-started" class="section start-section">
+        <div><p class="section-kicker">Run the app</p><h2>Your machine, your data.</h2><p>The GitHub Pages page documents the project. The attendance dashboard itself runs as a Node.js server with local SQLite persistence—it is not a static GitHub Pages app.</p></div>
+        <pre><code>git clone https://github.com/Kerolos4work/og-points.git
+cd og-points
+npm install
+Copy-Item .env.example .env   # optional, PowerShell
+npm run dev</code></pre>
+        <p>Open <a href="http://127.0.0.1:4173">http://127.0.0.1:4173</a>. Run checks with <code>npm test</code>, <code>npm run check</code>, and <code>npm audit</code>.</p>
+      </section>
+
+      <section class="section requirements"><h2>Provider setup</h2><div class="wallet-grid"><article><h3>Apple Wallet</h3><p>Apple Developer Program, Pass Type ID, team ID, PassKit signing certificate + key, WWDR certificate, and HTTPS public base URL.</p></article><article><h3>Google Wallet</h3><p>Google Wallet issuer, Wallet Object Issuer service account, public branding URL, publishing requirements, and HTTPS public base URL.</p></article></div><p>Environment variable names and certificate formats are documented in <a href="https://github.com/Kerolos4work/og-points/blob/main/.env.example"><code>.env.example</code></a> and <a href="https://github.com/Kerolos4work/og-points#apple-wallet">README</a>. Never commit private keys, service-account JSON, <code>.env</code>, or member data.</p></section>
+    </main>
+    <footer><span>OG Points</span><span>Attendance · Points · Wallet</span><a href="https://github.com/Kerolos4work/og-points">GitHub repository</a></footer>
+  </body>
+</html>

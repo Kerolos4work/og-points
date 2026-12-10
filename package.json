@@ -1,0 +1,25 @@
+{
+  "name": "og-points",
+  "version": "1.0.0",
+  "description": "Attendance tracking with an auditable points ledger and Apple Wallet / Google Wallet passes.",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check lib/db.js && node --check lib/store.js && node --check lib/wallet-apple.js && node --check lib/wallet-google.js && node --check lib/wallet-sync.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "passkit-generator": "^3.7.1",
+    "qrcode": "^1.5.4"
+  },
+  "license": "UNLICENSED",
+  "overrides": {
+    "joi": "^17.13.9"
+  }
+}

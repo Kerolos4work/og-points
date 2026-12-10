@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Add your OG Points attendance and points card to Apple Wallet or Google Wallet.">
+    <meta name="color-scheme" content="light">
+    <title>Add your OG Points wallet card</title>
+    <link rel="icon" href="/wallet/icon.png">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="login-screen">
+      <section class="login-card add-wallet-card">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <p class="eyebrow">OG Points</p>
+        <h1>Your points, in your wallet</h1>
+        <p>Add your personal attendance card. Points on the card update automatically as check-ins and corrections are recorded.</p>
+        <div class="button-row stacked">
+          <a id="add-apple" class="button button-primary" href="#">Add to Apple Wallet</a>
+          <a id="add-google" class="button" href="#">Add to Google Wallet</a>
+        </div>
+        <p class="small muted" id="wallet-note">Scanned your QR code? Choose your wallet.</p>
+      </section>
+    </main>
+    <script type="module" src="/add-wallet.js"></script>
+  </body>
+</html>
