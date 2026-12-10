@@ -21,5 +21,8 @@
   "license": "UNLICENSED",
   "overrides": {
     "joi": "^17.13.9"
-  }
+  },
+  "homepage": "https://kerolos4work.github.io/og-points/",
+  "repository": "git+https://github.com/Kerolos4work/og-points.git",
+  "bugs": "https://github.com/Kerolos4work/og-points/issues"
 }

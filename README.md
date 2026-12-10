@@ -2,6 +2,11 @@
 
 A small attendance dashboard with an append-only points ledger, per-event check-ins, audit history, CSV export, and personal **Apple Wallet** / **Google Wallet** loyalty passes.
 
+- **Repository:** https://github.com/Kerolos4work/og-points
+- **Project page:** https://kerolos4work.github.io/og-points/
+
+The GitHub Pages site documents and showcases the project. The attendance dashboard itself is a Node.js server; GitHub Pages does not run its SQLite backend.
+
 The app uses Node.js 22+, SQLite, and no frontend build step. It runs locally without wallet credentials; Apple and Google passes return explicit configuration errors until their provider credentials are supplied. The attendance ledger and dashboard do not depend on either wallet provider.
 
 ## Run locally
