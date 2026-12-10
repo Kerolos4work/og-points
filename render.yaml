@@ -2,7 +2,7 @@ services:
   - type: web
     name: og-points
     runtime: node
-    plan: starter
+    plan: free
     region: oregon
     branch: main
     repo: https://github.com/Kerolos4work/og-points
@@ -20,7 +20,7 @@ services:
       - key: ORGANIZATION_NAME
         value: OG Points
       - key: DATA_DIR
-        value: /var/data
+        value: data
       - key: ADMIN_TOKEN
         generateValue: true
       - key: WALLET_TOKEN_SECRET
@@ -43,7 +43,3 @@ services:
         sync: false
       - key: APPLE_WWDR_CERT
         sync: false
-    disk:
-      name: og-points-data
-      mountPath: /var/data
-      sizeGB: 1

@@ -68,7 +68,7 @@ npm run dev</code></pre>
       </section>
 
       <section id="deploy-online" class="section deploy-section">
-        <div><p class="section-kicker">Deploy the real app</p><h2>Run OG Points online.</h2><p>GitHub Pages cannot run this Node.js + SQLite app. The included <a href="https://github.com/Kerolos4work/og-points/blob/main/render.yaml"><code>render.yaml</code></a> deploys the full dashboard to Render with persistent storage, generated admin and wallet-token secrets, and health checks.</p></div>
+        <div><p class="section-kicker">Deploy the real app</p><h2>Run OG Points online.</h2><p>GitHub Pages cannot run this Node.js + SQLite app. The included <a href="https://github.com/Kerolos4work/og-points/blob/main/render.yaml"><code>render.yaml</code></a> deploys the full dashboard to Render with SQLite storage, generated admin and wallet-token secrets, and health checks. Free web services use ephemeral storage; a paid persistent disk is recommended for real attendance data.</p></div>
         <div class="deploy-box"><a class="button primary" href="https://render.com/deploy?repo=https://github.com/Kerolos4work/og-points">Deploy to Render</a><p>Click, connect your Render account to GitHub, and create the service. Then set <code>PUBLIC_BASE_URL</code> to your public HTTPS address. The generated <code>ADMIN_TOKEN</code> is shown in your Render environment settings; it is not printed here.</p><p class="small">Render persistent disks and some other production features require a paid plan. Actual Apple Wallet and Google Wallet issuing still needs provider credentials. GitHub Pages remains the project-page site.</p></div>
       </section>
 
