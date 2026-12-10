@@ -58,13 +58,18 @@
       </section>
 
       <section id="get-started" class="section start-section">
-        <div><p class="section-kicker">Run the app</p><h2>Your machine, your data.</h2><p>The GitHub Pages page documents the project. The attendance dashboard itself runs as a Node.js server with local SQLite persistence—it is not a static GitHub Pages app.</p></div>
+        <div><p class="section-kicker">Run the app</p><h2>Your machine, your data.</h2><p>The GitHub Pages page documents the project. The attendance dashboard itself runs as a Node.js server with SQLite persistence—it is not a static GitHub Pages app.</p></div>
         <pre><code>git clone https://github.com/Kerolos4work/og-points.git
 cd og-points
 npm install
 Copy-Item .env.example .env   # optional, PowerShell
 npm run dev</code></pre>
         <p>Open <a href="http://127.0.0.1:4173">http://127.0.0.1:4173</a>. Run checks with <code>npm test</code>, <code>npm run check</code>, and <code>npm audit</code>.</p>
+      </section>
+
+      <section id="deploy-online" class="section deploy-section">
+        <div><p class="section-kicker">Deploy the real app</p><h2>Run OG Points online.</h2><p>GitHub Pages cannot run this Node.js + SQLite app. The included <a href="https://github.com/Kerolos4work/og-points/blob/main/render.yaml"><code>render.yaml</code></a> deploys the full dashboard to Render with persistent storage, generated admin and wallet-token secrets, and health checks.</p></div>
+        <div class="deploy-box"><a class="button primary" href="https://render.com/deploy?repo=https://github.com/Kerolos4work/og-points">Deploy to Render</a><p>Click, connect your Render account to GitHub, and create the service. Then set <code>PUBLIC_BASE_URL</code> to your public HTTPS address. The generated <code>ADMIN_TOKEN</code> is shown in your Render environment settings; it is not printed here.</p><p class="small">Render persistent disks and some other production features require a paid plan. Actual Apple Wallet and Google Wallet issuing still needs provider credentials. GitHub Pages remains the project-page site.</p></div>
       </section>
 
       <section class="section requirements"><h2>Provider setup</h2><div class="wallet-grid"><article><h3>Apple Wallet</h3><p>Apple Developer Program, Pass Type ID, team ID, PassKit signing certificate + key, WWDR certificate, and HTTPS public base URL.</p></article><article><h3>Google Wallet</h3><p>Google Wallet issuer, Wallet Object Issuer service account, public branding URL, publishing requirements, and HTTPS public base URL.</p></article></div><p>Environment variable names and certificate formats are documented in <a href="https://github.com/Kerolos4work/og-points/blob/main/.env.example"><code>.env.example</code></a> and <a href="https://github.com/Kerolos4work/og-points#apple-wallet">README</a>. Never commit private keys, service-account JSON, <code>.env</code>, or member data.</p></section>

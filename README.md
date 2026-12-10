@@ -7,6 +7,21 @@ A small attendance dashboard with an append-only points ledger, per-event check-
 
 The GitHub Pages site documents and showcases the project. The attendance dashboard itself is a Node.js server; GitHub Pages does not run its SQLite backend.
 
+## Deploy the real app online
+
+Use **[Deploy to Render](https://render.com/deploy?repo=https://github.com/Kerolos4work/og-points)**. The included `render.yaml` creates a public web service, attaches persistent `/var/data` storage, generates `ADMIN_TOKEN` and `WALLET_TOKEN_SECRET`, runs `npm install`, starts `npm start`, and checks `/api/health`.
+
+After creating the service:
+
+1. Copy your Render service’s public HTTPS URL, for example `https://og-points.onrender.com`.
+2. In Render, set `PUBLIC_BASE_URL` to that exact origin with no trailing slash.
+3. Retrieve `ADMIN_TOKEN` from Render’s environment settings; it is generated, not printed in this repository.
+4. Keep `DATA_DIR=/var/data`. Do not add secrets to Git or the GitHub Pages site.
+5. For wallet passes, add Apple or Google credentials listed below. `PUBLIC_BASE_URL` must remain publicly reachable over HTTPS.
+6. Redeploy after changing environment variables.
+
+Render persistent disks and some production features require a paid plan. The included Blueprint uses `plan: starter`. A single instance with SQLite + persistent disk is appropriate; do not run multiple writers against the same SQLite file. GitHub Pages remains available as a separate project page.
+
 The app uses Node.js 22+, SQLite, and no frontend build step. It runs locally without wallet credentials; Apple and Google passes return explicit configuration errors until their provider credentials are supplied. The attendance ledger and dashboard do not depend on either wallet provider.
 
 ## Run locally

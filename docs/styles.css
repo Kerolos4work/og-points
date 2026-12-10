@@ -54,3 +54,11 @@ footer { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; 
 @media (max-width:900px) { .hero { grid-template-columns:1fr; min-height:auto; } .feature-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .start-section { grid-template-columns:1fr; } }
 @media (max-width:620px) { .site-header { display:grid; } nav { gap:14px; } .feature-grid,.wallet-grid { grid-template-columns:1fr; } .ledger-preview { padding:20px; } h1 { font-size:44px; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none!important; } }
+
+.deploy-section { display:grid; grid-template-columns:minmax(0,.8fr) minmax(320px,1fr); gap:36px; align-items:start; }
+.deploy-section p + p { margin-top:14px; color:var(--muted); }
+.deploy-box { background:var(--light); border:1px solid var(--line); border-radius:var(--radius); padding:24px; }
+.deploy-box .button { margin-bottom:16px; }
+.deploy-box p { color:var(--muted); margin-top:12px; }
+.deploy-box p.small { font-size:13px; }
+@media (max-width:900px) { .deploy-section { grid-template-columns:1fr; } }
